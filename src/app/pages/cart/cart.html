@@ -1,0 +1,15 @@
+<h1 class="mb-6 text-2xl font-semibold">Tu carrito</h1>
+
+@for (item of cart.items(); track item.product.id) {
+  <div class="flex items-center justify-between border-b py-4">
+    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+    <div class="flex gap-4">
+      <span>{{ item.product.price * item.quantity | currency }}</span>
+      <button (click)="cart.remove(item.product.id)" class="text-red-600">Quitar</button>
+    </div>
+  </div>
+} @empty {
+  <p class="text-gray-500">Tu carrito está vacío.</p>
+}
+
+<p class="mt-6 text-right text-xl font-semibold">Total: {{ cart.total() | currency }}</p>
